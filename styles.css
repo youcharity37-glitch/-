@@ -82,6 +82,14 @@ body {
   font-weight: 600;
 }
 
+.game-info {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  color: #4b5670;
+  font-weight: 600;
+}
+
 .hint ol {
   padding-left: 20px;
   margin: 8px 0 0;
@@ -100,7 +108,7 @@ body {
 
 .board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -110,7 +118,7 @@ body {
   border-radius: 12px;
   padding: 10px;
   border: 2px solid transparent;
-  min-height: 90px;
+  min-height: 100px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -123,6 +131,15 @@ body {
 .tile .meta {
   font-size: 12px;
   color: #5d6780;
+}
+
+.tile .owner-tag {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1f2a44;
+  color: #fff;
+  width: fit-content;
 }
 
 .tile.owner {
@@ -144,12 +161,18 @@ body {
   border-radius: 12px;
   background: #f0f4ff;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 6px;
   font-weight: 600;
 }
 
+.player-card span {
+  display: flex;
+  justify-content: space-between;
+}
+
 .log {
-  max-height: 220px;
+  max-height: 240px;
   overflow-y: auto;
   padding-right: 6px;
 }
@@ -163,5 +186,15 @@ body {
 @media (max-width: 900px) {
   .board-panel {
     grid-column: span 1;
+  }
+
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
