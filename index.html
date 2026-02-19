@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>局域网大富翁（前端版）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>局域网大富翁（前端版）</h1>
+    <p>无需后端：通过 WebRTC 数据通道在局域网内联机。</p>
+  </header>
+
+  <main class="app">
+    <section class="panel">
+      <h2>1. 连接设置</h2>
+      <div class="role-toggle">
+        <label><input type="radio" name="role" value="host" checked /> 我是房主</label>
+        <label><input type="radio" name="role" value="guest" /> 我是玩家</label>
+      </div>
+
+      <div class="webrtc-controls">
+        <button id="create-offer">生成房主 Offer</button>
+        <button id="apply-offer">应用房主 Offer</button>
+        <button id="create-answer">生成玩家 Answer</button>
+        <button id="apply-answer">应用玩家 Answer</button>
+      </div>
+
+      <div class="webrtc-text">
+        <label>
+          房主 Offer / 玩家 Answer
+          <textarea id="session-sdp" placeholder="复制/粘贴 Offer 或 Answer"></textarea>
+        </label>
+      </div>
+
+      <div class="status" id="connection-status">未连接</div>
+      <div class="hint">
+        <ol>
+          <li>房主点击「生成房主 Offer」，复制到玩家。</li>
+          <li>玩家粘贴并点击「应用房主 Offer」。</li>
+          <li>玩家点击「生成玩家 Answer」，复制回房主。</li>
+          <li>房主粘贴并点击「应用玩家 Answer」。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 游戏操作</h2>
+      <div class="actions">
+        <button id="start-game">开始新局</button>
+        <button id="roll-dice" disabled>掷骰子</button>
+        <button id="buy-property" disabled>购买地产</button>
+        <button id="upgrade-property" disabled>升级地产</button>
+        <button id="end-turn" disabled>结束回合</button>
+      </div>
+      <div class="status" id="turn-status">等待开始</div>
+      <div class="game-info">
+        <div>本次骰子：<span id="dice-result">-</span></div>
+        <div>当前格子：<span id="current-tile">-</span></div>
+      </div>
+    </section>
+
+    <section class="panel board-panel">
+      <h2>棋盘</h2>
+      <div id="board" class="board"></div>
+    </section>
+
+    <section class="panel">
+      <h2>玩家信息</h2>
+      <div id="players" class="players"></div>
+    </section>
+
+    <section class="panel">
+      <h2>事件日志</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>提示：局域网内推荐使用同一 Wi-Fi。无需后端，适合打包为安卓 WebView 应用。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

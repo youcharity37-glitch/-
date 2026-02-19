@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f5f6fb;
+  color: #1f2a44;
+}
+
+body {
+  margin: 0;
+  background: #f5f6fb;
+}
+
+.app-header,
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  background: #1f2a44;
+  color: #f7f8ff;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(31, 42, 68, 0.1);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.role-toggle {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.webrtc-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.webrtc-controls button,
+.actions button {
+  background: #1f2a44;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.webrtc-controls button:disabled,
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.webrtc-text textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccd1e0;
+  resize: vertical;
+}
+
+.status {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f0f4ff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.game-info {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  color: #4b5670;
+  font-weight: 600;
+}
+
+.hint ol {
+  padding-left: 20px;
+  margin: 8px 0 0;
+  color: #59637a;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.board-panel {
+  grid-column: span 2;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tile {
+  background: #f7f8ff;
+  border-radius: 12px;
+  padding: 10px;
+  border: 2px solid transparent;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tile .name {
+  font-weight: 700;
+}
+
+.tile .meta {
+  font-size: 12px;
+  color: #5d6780;
+}
+
+.tile .owner-tag {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1f2a44;
+  color: #fff;
+  width: fit-content;
+}
+
+.tile.owner {
+  border-color: #1f2a44;
+  background: #eef1ff;
+}
+
+.tile.current {
+  border-color: #ff9f1c;
+}
+
+.players {
+  display: grid;
+  gap: 8px;
+}
+
+.player-card {
+  padding: 10px;
+  border-radius: 12px;
+  background: #f0f4ff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.player-card span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.log {
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.log-entry {
+  border-bottom: 1px solid #e3e7f3;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .board-panel {
+    grid-column: span 1;
+  }
+
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
